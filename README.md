@@ -42,7 +42,7 @@ install.packages(c("igraph", "data.table", "writexl", "foreach", "doParallel"))
 ```
 
 ```bash
-Rscript AdviceAutoregrServer.R --install-missing --lib-path=~/R/libs
+Rscript abm_sweeps.R --install-missing --lib-path=~/R/libs
 ```
 
 For a fully pinned environment, [`renv`](https://rstudio.github.io/renv/) can be used (`renv::init()`, then `renv::snapshot()` to create an `renv.lock`).
@@ -57,10 +57,10 @@ Nothing needs to be edited in the script. Paths, the number of workers and the s
 
 ```bash
 # Quick functional test (2 parameter combinations, 2 replications, 100 iterations)
-Rscript AdviceAutoregrServer.R --quick
+Rscript abm_sweeps.R --quick
 
 # Full design (6,250 combinations x 20 replications x 1,000 iterations)
-Rscript AdviceAutoregrServer.R --cores=40 --data-dir=data --output-dir=output
+Rscript abm_sweeps.R --cores=40 --data-dir=data --output-dir=output
 ```
 
 | Option | Default | Description |
@@ -77,7 +77,7 @@ Rscript AdviceAutoregrServer.R --cores=40 --data-dir=data --output-dir=output
 | `--quick` | off | reduced design for testing |
 | `--install-missing` | off | install missing R packages instead of stopping |
 
-Run `Rscript AdviceAutoregrServer.R --help` for the full list.
+Run `Rscript abm_sweeps.R --help` for the full list.
 
 ### Reproducibility
 
@@ -94,7 +94,7 @@ The script uses a local socket cluster, so on a Slurm system a single-node job i
 #SBATCH --cpus-per-task=40
 #SBATCH --time=12:00:00
 
-Rscript AdviceAutoregrServer.R --cores=$SLURM_CPUS_PER_TASK --lib-path=~/R/libs
+Rscript abm_sweeps.R --cores=$SLURM_CPUS_PER_TASK --lib-path=~/R/libs
 ```
 
 ## Output
