@@ -8,7 +8,7 @@ Agents form and dissolve directed advice-seeking ties according to a logistic de
 
 ## Contents
 
-- **[AdviceAutoregrServer.R](AdviceAutoregrServer.R)**  
+- **[abm_sweeps.R](abm_sweeps.R)**  
   R implementation of the agent-based model and a large-scale parallel parameter exploration pipeline using `igraph`, `foreach`, and 
   `doParallel`.
 
