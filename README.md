@@ -105,7 +105,7 @@ The interactive simulator can be opened directly in a web browser with an intern
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](license.txt).
 
 ## Citation
 
